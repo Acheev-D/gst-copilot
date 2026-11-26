@@ -3,11 +3,18 @@ first and then streams live ones, so fast or cached runs never get missed by a l
 import asyncio
 import io
 import json
+from pathlib import Path
 from typing import Optional
 
+from dotenv import load_dotenv
 from fastapi import BackgroundTasks, Body, FastAPI, File, Form, Header, HTTPException, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse, StreamingResponse
+
+# Load backend/.env if present; never override variables already set in the environment.
+ENV_FILE = Path(__file__).resolve().parent / ".env"
+if ENV_FILE.exists():
+    load_dotenv(dotenv_path=ENV_FILE, override=False)
 
 import config
 from llm.router import LLMRouter
