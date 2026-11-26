@@ -1,0 +1,29 @@
+# Verified rule set for ITC checks. KEEP THIS SMALL (8-10 rules).
+#
+# Every entry must be checked by a human against the official CBIC / GST portal text before the demo.
+# Until verified_by is set to a name (not PENDING), the engine reports a rule's findings as "warn"
+# and labels them unverified in the evidence; once verified, findings become "block".
+#
+# Matching is keyword-based on the invoice description (case-insensitive substring).
+# The keywords below are a starting point for the prototype, not legal interpretation.
+rules:
+  - id: S17_5_MOTOR_VEHICLES
+    title: Credit on motor vehicles for passenger transport may be blocked
+    citation: "CGST Act 2017, Section 17(5)(a) -- VERIFY against official text"
+    verified_on: null
+    verified_by: PENDING
+    keywords: ["motor vehicle", "passenger car", "passenger vehicle"]
+
+  - id: S17_5_FOOD_BEVERAGE
+    title: Credit on food, beverages and catering may be blocked
+    citation: "CGST Act 2017, Section 17(5)(b) -- VERIFY against official text"
+    verified_on: null
+    verified_by: PENDING
+    keywords: ["food", "beverage", "catering", "canteen"]
+
+  - id: S17_5_CLUB_MEMBERSHIP
+    title: Credit on club memberships may be blocked
+    citation: "CGST Act 2017, Section 17(5)(b) -- VERIFY against official text"
+    verified_on: null
+    verified_by: PENDING
+    keywords: ["club membership", "membership fee"]

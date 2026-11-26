@@ -1,0 +1,13 @@
+{
+  "flags": {
+    "27AAACB1002B1ZR/S2/0005:RECON_MISSING_IN_2B": "block",
+    "27AAACD1004D1ZJ/S4/0005:RECON_VALUE_MISMATCH": "block",
+    "24AAACG1007G1ZD/S7/0005:RECON_MISSING_IN_REGISTER": "info"
+  },
+  "matched": 39,
+  "unmatched_register": 1,
+  "unmatched_gstr2b": 1,
+  "total_register_itc": 144128.0,
+  "at_risk_itc": 4680.0,
+  "eligible_itc": 139448.0
+}

@@ -1,0 +1,45 @@
+{
+  "period": "2026-10",
+  "invoices": [
+    {
+      "supplier_gstin": "27AAACS1111A1ZA",
+      "invoice_no": "INV-001",
+      "invoice_date": "2026-10-03",
+      "taxable_value": 10000,
+      "cgst": 900,
+      "sgst": 900,
+      "igst": 0,
+      "stated_rate": 18
+    },
+    {
+      "supplier_gstin": "27AAACT2222B1Z0",
+      "invoice_no": "INV-002",
+      "invoice_date": "2026-10-04",
+      "taxable_value": 5000,
+      "cgst": 450,
+      "sgst": 450,
+      "igst": 0,
+      "stated_rate": 18
+    },
+    {
+      "supplier_gstin": "27AAACU3333C1ZS",
+      "invoice_no": "INV-003",
+      "invoice_date": "2026-10-05",
+      "taxable_value": 8000,
+      "cgst": 600,
+      "sgst": 600,
+      "igst": 0,
+      "stated_rate": 18
+    },
+    {
+      "supplier_gstin": "27AAACW5555E1ZA",
+      "invoice_no": "INV-005",
+      "invoice_date": "2026-10-07",
+      "taxable_value": 3000,
+      "cgst": 75,
+      "sgst": 75,
+      "igst": 0,
+      "stated_rate": 5
+    }
+  ]
+}

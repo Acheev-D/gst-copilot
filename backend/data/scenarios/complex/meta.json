@@ -1,0 +1,10 @@
+{
+  "id": "complex",
+  "order": 3,
+  "title": "Complex month",
+  "description": "40 invoices with duplicates, near-identical invoice numbers, period-boundary dates, partial matches and GSTR-2B-only entries.",
+  "buyer_gstin": "27AABCB1234C1ZE",
+  "period": "2026-10",
+  "register_invoices": 40,
+  "gstr2b_invoices": 39
+}

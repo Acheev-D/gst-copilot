@@ -1,0 +1,69 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/schibsted-grotesk';
+@import '@fontsource/ibm-plex-mono/400.css';
+@import '@fontsource/ibm-plex-mono/500.css';
+
+@theme {
+  --font-sans: 'Schibsted Grotesk Variable', system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+  --color-paper: #e8ecf1;
+  --color-sheet: #f8f9fb;
+  --color-ink: #16213a;
+  --color-muted: #566074;
+  --color-line: #c8cfdb;
+  --color-stamp: #a8231b;
+  --color-caution: #8a5700;
+  --color-ledger: #176b50;
+  --color-wire: #2d5a9b;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-wire);
+  outline-offset: 2px;
+}
+
+/* The audit tape: a ledger-style roll with binding holes down the left margin. */
+.tape {
+  background:
+    radial-gradient(circle at 14px 50%, var(--color-paper) 3.5px, transparent 4px) 0 0 / 28px 26px repeat-y,
+    var(--color-sheet);
+}
+
+/* Rubber stamp, used only where the verifier overrides something. */
+.stamp {
+  display: inline-block;
+  border: 2px solid var(--color-stamp);
+  color: var(--color-stamp);
+  border-radius: 3px;
+  padding: 1px 7px;
+  font-weight: 700;
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transform: rotate(-3deg);
+}
+
+@keyframes beat {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+.beat {
+  animation: beat 1.2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .beat { animation: none; }
+}

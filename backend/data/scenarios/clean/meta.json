@@ -1,0 +1,10 @@
+{
+  "id": "clean",
+  "order": 1,
+  "title": "Clean month",
+  "description": "40 invoices, almost all matching. One missing from GSTR-2B, one tax mismatch, one GSTR-2B-only invoice.",
+  "buyer_gstin": "27AABCB1234C1ZE",
+  "period": "2026-10",
+  "register_invoices": 40,
+  "gstr2b_invoices": 40
+}

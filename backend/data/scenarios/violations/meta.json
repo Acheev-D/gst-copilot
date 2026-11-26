@@ -1,0 +1,10 @@
+{
+  "id": "violations",
+  "order": 2,
+  "title": "Violation-heavy month",
+  "description": "40 invoices with invalid GSTINs, blocked-credit categories, arithmetic and place-of-supply errors, and unmatched invoices.",
+  "buyer_gstin": "27AABCB1234C1ZE",
+  "period": "2026-10",
+  "register_invoices": 40,
+  "gstr2b_invoices": 38
+}

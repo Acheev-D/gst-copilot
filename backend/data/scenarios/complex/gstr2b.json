@@ -1,0 +1,395 @@
+{
+ "period": "2026-10",
+ "invoices": [
+  {
+   "supplier_gstin": "27AAACA1001A1ZV",
+   "invoice_no": "S1/0001",
+   "invoice_date": "2026-10-01",
+   "taxable_value": 5000,
+   "cgst": 450.0,
+   "sgst": 450.0,
+   "igst": 0.0,
+   "stated_rate": 18
+  },
+  {
+   "supplier_gstin": "27AAACB1002B1ZR",
+   "invoice_no": "S2/0001",
+   "invoice_date": "2026-10-04",
+   "taxable_value": 6300,
+   "cgst": 378.0,
+   "sgst": 378.0,
+   "igst": 0.0,
+   "stated_rate": 12
+  },
+  {
+   "supplier_gstin": "27AAACC1003C1ZN",
+   "invoice_no": "S3/0001",
+   "invoice_date": "2026-10-07",
+   "taxable_value": 7700,
+   "cgst": 192.5,
+   "sgst": 192.5,
+   "igst": 0.0,
+   "stated_rate": 5
+  },
+  {
+   "supplier_gstin": "27AAACD1004D1ZJ",
+   "invoice_no": "S4/0001",
+   "invoice_date": "2026-10-10",
+   "taxable_value": 9100,
+   "cgst": 819.0,
+   "sgst": 819.0,
+   "igst": 0.0,
+   "stated_rate": 18
+  },
+  {
+   "supplier_gstin": "27AAACE1005E1ZF",
+   "invoice_no": "S5/0001",
+   "invoice_date": "2026-10-13",
+   "taxable_value": 10400,
+   "cgst": 936.0,
+   "sgst": 936.0,
+   "igst": 0.0,
+   "stated_rate": 18
+  },
+  {
+   "supplier_gstin": "29AAACF1006F1Z7",
+   "invoice_no": "S6/0001",
+   "invoice_date": "2026-10-16",
+   "taxable_value": 11800,
+   "cgst": 0.0,
+   "sgst": 0.0,
+   "igst": 2124.0,
+   "stated_rate": 18
+  },
+  {
+   "supplier_gstin": "24AAACG1007G1ZD",
+   "invoice_no": "S7/0001",
+   "invoice_date": "2026-10-19",
+   "taxable_value": 13200,
+   "cgst": 0.0,
+   "sgst": 0.0,
+   "igst": 1584.0,
+   "stated_rate": 12
+  },
+  {
+   "supplier_gstin": "07AAACH1008H1Z5",
+   "invoice_no": "S8/0001",
+   "invoice_date": "2026-10-22",
+   "taxable_value": 14500,
+   "cgst": 0.0,
+   "sgst": 0.0,
+   "igst": 4060.0,
+   "stated_rate": 28
+  },
+  {
+   "supplier_gstin": "27AAACJ1009J1ZV",
+   "invoice_no": "S9/0001",
+   "invoice_date": "2026-10-25",
+   "taxable_value": 15900,
+   "cgst": 1431.0,
+   "sgst": 1431.0,
+   "igst": 0.0,
+   "stated_rate": 18
+  },
+  {
+   "supplier_gstin": "27AAACK1010K1ZZ",
+   "invoice_no": "S10/0001",
+   "invoice_date": "2026-10-28",
+   "taxable_value": 17300,
+   "cgst": 432.5,
+   "sgst": 432.5,
+   "igst": 0.0,
+   "stated_rate": 5
+  },
+  {
+   "supplier_gstin": "27AAACA1001A1ZV",
+   "invoice_no": "S1/0002",
+   "invoice_date": "2026-10-03",
+   "taxable_value": 18700,
+   "cgst": 1683.0,
+   "sgst": 1683.0,
+   "igst": 0.0,
+   "stated_rate": 18
+  },
+  {
+   "supplier_gstin": "27AAACB1002B1ZR",
+   "invoice_no": "S2/0002",
+   "invoice_date": "2026-10-06",
+   "taxable_value": 20000,
+   "cgst": 1200.0,
+   "sgst": 1200.0,
+   "igst": 0.0,
+   "stated_rate": 12
+  },
+  {
+   "supplier_gstin": "27AAACC1003C1ZN",
+   "invoice_no": "S3/0002",
+   "invoice_date": "2026-10-09",
+   "taxable_value": 21400,
+   "cgst": 535.0,
+   "sgst": 535.0,
+   "igst": 0.0,
+   "stated_rate": 5
+  },
+  {
+   "supplier_gstin": "27AAACD1004D1ZJ",
+   "invoice_no": "S4/0002",
+   "invoice_date": "2026-10-12",
+   "taxable_value": 22800,
+   "cgst": 2052.0,
+   "sgst": 2052.0,
+   "igst": 0.0,
+   "stated_rate": 18
+  },
+  {
+   "supplier_gstin": "27AAACE1005E1ZF",
+   "invoice_no": "S5/0002",
+   "invoice_date": "2026-10-15",
+   "taxable_value": 24100,
+   "cgst": 2169.0,
+   "sgst": 2169.0,
+   "igst": 0.0,
+   "stated_rate": 18
+  },
+  {
+   "supplier_gstin": "29AAACF1006F1Z7",
+   "invoice_no": "S6/0002",
+   "invoice_date": "2026-10-18",
+   "taxable_value": 25500,
+   "cgst": 0.0,
+   "sgst": 0.0,
+   "igst": 4590.0,
+   "stated_rate": 18
+  },
+  {
+   "supplier_gstin": "24AAACG1007G1ZD",
+   "invoice_no": "S7/0002",
+   "invoice_date": "2026-10-21",
+   "taxable_value": 26900,
+   "cgst": 0.0,
+   "sgst": 0.0,
+   "igst": 3228.0,
+   "stated_rate": 12
+  },
+  {
+   "supplier_gstin": "07AAACH1008H1Z5",
+   "invoice_no": "S8/0002",
+   "invoice_date": "2026-10-24",
+   "taxable_value": 28200,
+   "cgst": 0.0,
+   "sgst": 0.0,
+   "igst": 7896.0,
+   "stated_rate": 28
+  },
+  {
+   "supplier_gstin": "27AAACJ1009J1ZV",
+   "invoice_no": "S9/0002",
+   "invoice_date": "2026-10-27",
+   "taxable_value": 29600,
+   "cgst": 2664.0,
+   "sgst": 2664.0,
+   "igst": 0.0,
+   "stated_rate": 18
+  },
+  {
+   "supplier_gstin": "27AAACK1010K1ZZ",
+   "invoice_no": "S10/0002",
+   "invoice_date": "2026-10-02",
+   "taxable_value": 31000,
+   "cgst": 775.0,
+   "sgst": 775.0,
+   "igst": 0.0,
+   "stated_rate": 5
+  },
+  {
+   "supplier_gstin": "27AAACA1001A1ZV",
+   "invoice_no": "S1/0003",
+   "invoice_date": "2026-10-05",
+   "taxable_value": 32400,
+   "cgst": 2916.0,
+   "sgst": 2916.0,
+   "igst": 0.0,
+   "stated_rate": 18
+  },
+  {
+   "supplier_gstin": "27AAACB1002B1ZR",
+   "invoice_no": "S2/0003",
+   "invoice_date": "2026-10-08",
+   "taxable_value": 33700,
+   "cgst": 2022.0,
+   "sgst": 2022.0,
+   "igst": 0.0,
+   "stated_rate": 12
+  },
+  {
+   "supplier_gstin": "27AAACC1003C1ZN",
+   "invoice_no": "S3/0003",
+   "invoice_date": "2026-10-11",
+   "taxable_value": 35100,
+   "cgst": 877.5,
+   "sgst": 877.5,
+   "igst": 0.0,
+   "stated_rate": 5
+  },
+  {
+   "supplier_gstin": "27AAACD1004D1ZJ",
+   "invoice_no": "S4/0003",
+   "invoice_date": "2026-10-14",
+   "taxable_value": 36500,
+   "cgst": 3285.0,
+   "sgst": 3285.0,
+   "igst": 0.0,
+   "stated_rate": 18
+  },
+  {
+   "supplier_gstin": "27AAACE1005E1ZF",
+   "invoice_no": "S5/0003",
+   "invoice_date": "2026-10-17",
+   "taxable_value": 37800,
+   "cgst": 3402.0,
+   "sgst": 3402.0,
+   "igst": 0.0,
+   "stated_rate": 18
+  },
+  {
+   "supplier_gstin": "27AAACA1001A1ZV",
+   "invoice_no": "S1/0004",
+   "invoice_date": "2026-10-20",
+   "taxable_value": 15000,
+   "cgst": 1350.0,
+   "sgst": 1350.0,
+   "igst": 0.0,
+   "stated_rate": 18
+  },
+  {
+   "supplier_gstin": "27AAACE1005E1ZF",
+   "invoice_no": "S5/0004",
+   "invoice_date": "2026-10-26",
+   "taxable_value": 22000,
+   "cgst": 1980.0,
+   "sgst": 1980.0,
+   "igst": 0.0,
+   "stated_rate": 18
+  },
+  {
+   "supplier_gstin": "27AAACC1003C1ZN",
+   "invoice_no": "S3/FZ045",
+   "invoice_date": "2026-10-04",
+   "taxable_value": 12000,
+   "cgst": 300.0,
+   "sgst": 300.0,
+   "igst": 0.0,
+   "stated_rate": 5
+  },
+  {
+   "supplier_gstin": "27AAACK1010K1ZZ",
+   "invoice_no": "BILL-0778",
+   "invoice_date": "2026-10-07",
+   "taxable_value": 9000,
+   "cgst": 225.0,
+   "sgst": 225.0,
+   "igst": 0.0,
+   "stated_rate": 5
+  },
+  {
+   "supplier_gstin": "27AAACB1002B1ZR",
+   "invoice_no": "A1002",
+   "invoice_date": "2026-10-10",
+   "taxable_value": 7000,
+   "cgst": 420.0,
+   "sgst": 420.0,
+   "igst": 0.0,
+   "stated_rate": 12
+  },
+  {
+   "supplier_gstin": "27AAACA1001A1ZV",
+   "invoice_no": "S1/0005",
+   "invoice_date": "2026-09-30",
+   "taxable_value": 14000,
+   "cgst": 1260.0,
+   "sgst": 1260.0,
+   "igst": 0.0,
+   "stated_rate": 18
+  },
+  {
+   "supplier_gstin": "27AAACD1004D1ZJ",
+   "invoice_no": "S4/0004",
+   "invoice_date": "2026-11-01",
+   "taxable_value": 16000,
+   "cgst": 1440.0,
+   "sgst": 1440.0,
+   "igst": 0.0,
+   "stated_rate": 18
+  },
+  {
+   "supplier_gstin": "27AAACE1005E1ZF",
+   "invoice_no": "S5/0005",
+   "invoice_date": "2026-10-19",
+   "taxable_value": 30000,
+   "cgst": 1800.0,
+   "sgst": 1800.0,
+   "igst": 0.0,
+   "stated_rate": 18
+  },
+  {
+   "supplier_gstin": "27AAACA1001A1ZV",
+   "invoice_no": "S1/0006",
+   "invoice_date": "2026-10-22",
+   "taxable_value": 12000,
+   "cgst": 1080.0,
+   "sgst": 1080.0,
+   "igst": 0.0,
+   "stated_rate": 18
+  },
+  {
+   "supplier_gstin": "27AAACD1004D1ZJ",
+   "invoice_no": "S4/0005",
+   "invoice_date": "2026-10-12",
+   "taxable_value": 18000,
+   "cgst": 1620.0,
+   "sgst": 1620.0,
+   "igst": 0.0,
+   "stated_rate": 18
+  },
+  {
+   "supplier_gstin": "27AAACJ1009J1ZV",
+   "invoice_no": "S9/0003",
+   "invoice_date": "2026-10-25",
+   "taxable_value": 11000,
+   "cgst": 990.0,
+   "sgst": 990.0,
+   "igst": 0.0,
+   "stated_rate": 18
+  },
+  {
+   "supplier_gstin": "27AAACJ1009J1Z0",
+   "invoice_no": "S9/0004",
+   "invoice_date": "2026-10-28",
+   "taxable_value": 13000,
+   "cgst": 1170.0,
+   "sgst": 1170.0,
+   "igst": 0.0,
+   "stated_rate": 18
+  },
+  {
+   "supplier_gstin": "27AAACA1001A1ZV",
+   "invoice_no": "S1/0007",
+   "invoice_date": "2026-10-03",
+   "taxable_value": 10000,
+   "cgst": 650.0,
+   "sgst": 650.0,
+   "igst": 0.0,
+   "stated_rate": 18
+  },
+  {
+   "supplier_gstin": "27AAACE1005E1ZF",
+   "invoice_no": "S5/0006",
+   "invoice_date": "2026-10-06",
+   "taxable_value": 10000,
+   "cgst": 600.0,
+   "sgst": 600.0,
+   "igst": 0.0,
+   "stated_rate": 12
+  }
+ ]
+}

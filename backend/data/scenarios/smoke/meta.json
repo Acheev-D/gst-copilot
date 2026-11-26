@@ -1,0 +1,8 @@
+{
+  "id": "smoke",
+  "order": 9,
+  "title": "Smoke test (5 invoices)",
+  "buyer_gstin": "27AABCB1234C1ZE",
+  "period": "2026-10",
+  "description": "Synthetic: 1 clean, 1 invalid GSTIN, 1 arithmetic error, 1 missing in GSTR-2B, 1 canteen-food item."
+}
