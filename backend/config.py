@@ -53,3 +53,23 @@ def retry_wait() -> float:
 def cors_origins() -> list[str]:
     raw = os.getenv("CORS_ORIGINS", "*")
     return [o.strip() for o in raw.split(",") if o.strip()]
+
+
+def rate_limit_per_min() -> int:
+    return int(os.getenv("RATE_LIMIT_PER_MIN", "6"))
+
+
+def rate_limit_per_hour() -> int:
+    return int(os.getenv("RATE_LIMIT_PER_HOUR", "30"))
+
+
+def max_daily_llm_calls() -> int:
+    return int(os.getenv("MAX_DAILY_LLM_CALLS", "250"))
+
+
+def max_upload_bytes() -> int:
+    return int(os.getenv("MAX_UPLOAD_BYTES", "2097152"))
+
+
+def max_invoice_rows() -> int:
+    return int(os.getenv("MAX_INVOICE_ROWS", "500"))

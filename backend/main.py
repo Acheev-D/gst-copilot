@@ -3,11 +3,12 @@ first and then streams live ones, so fast or cached runs never get missed by a l
 import asyncio
 import io
 import json
+import re
 from pathlib import Path
 from typing import Optional
 
 from dotenv import load_dotenv
-from fastapi import BackgroundTasks, Body, FastAPI, File, Form, Header, HTTPException, UploadFile
+from fastapi import BackgroundTasks, Body, FastAPI, File, Form, Header, HTTPException, Request, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse, StreamingResponse
 
@@ -20,10 +21,53 @@ import config
 from llm.router import LLMRouter
 from orchestrator import TERMINAL_STEP, run_pipeline
 from store import Store
+from tools import parsers
 from tools.gstin import validate_gstin
 
 app = FastAPI(title="GST ITC Reconciliation Copilot")
 app.add_middleware(CORSMiddleware, allow_origins=config.cors_origins(), allow_methods=["*"], allow_headers=["*"])
+
+
+@app.middleware("http")
+async def add_security_headers(request: Request, call_next):
+    response = await call_next(request)
+    response.headers["X-Content-Type-Options"] = "nosniff"
+    response.headers["X-Frame-Options"] = "DENY"
+    response.headers["Referrer-Policy"] = "strict-origin-when-cross-origin"
+    return response
+
+
+@app.exception_handler(Exception)
+async def unhandled_exception_handler(request: Request, exc: Exception):
+    return JSONResponse(status_code=500, content={"detail": "Internal server error"})
+
+
+_PERIOD_RE = re.compile(r"^\d{4}-(0[1-9]|1[0-2])$")
+
+
+def _client_ip(request: Request) -> str:
+    fwd = request.headers.get("x-forwarded-for")
+    if fwd:
+        return fwd.split(",")[0].strip() or "unknown"
+    return request.client.host if request.client else "unknown"
+
+
+def _safe_cell(val):
+    if isinstance(val, str) and val and val[0] in ("=", "+", "-", "@"):
+        return f"'{val}"
+    return val
+
+
+def _count_gstr2b_invoices(raw: bytes) -> int:
+    try:
+        data = json.loads(raw.decode("utf-8"))
+    except (UnicodeDecodeError, json.JSONDecodeError):
+        raise HTTPException(400, "gstr2b file is not valid JSON")
+    if isinstance(data, dict) and isinstance(data.get("invoices"), list):
+        return len(data["invoices"])
+    if isinstance(data, dict) and isinstance(data.get("b2b"), list):
+        return sum(len(sup.get("inv", [])) for sup in data["b2b"] if isinstance(sup, dict))
+    return 0
 
 
 def get_store() -> Store:
@@ -61,6 +105,7 @@ def scenarios():
 
 @app.post("/api/runs")
 async def create_run(
+    request: Request,
     background: BackgroundTasks,
     scenario_id: Optional[str] = Form(None),
     buyer_gstin: Optional[str] = Form(None),
@@ -68,6 +113,24 @@ async def create_run(
     register: Optional[UploadFile] = File(None),
     gstr2b: Optional[UploadFile] = File(None),
 ):
+    store = get_store()
+    retry_after = store.check_and_record_rate_limit(
+        _client_ip(request), config.rate_limit_per_min(), config.rate_limit_per_hour()
+    )
+    if retry_after is not None:
+        return JSONResponse(
+            status_code=429,
+            content={"detail": "Rate limit exceeded. Please try again later."},
+            headers={"Retry-After": str(retry_after)},
+        )
+
+    if period is not None and period.strip():
+        if not _PERIOD_RE.fullmatch(period.strip()):
+            raise HTTPException(400, "Invalid period format; expected YYYY-MM")
+        period = period.strip()
+    else:
+        period = None
+
     if scenario_id:
         d = _scenario_dir(scenario_id)
         meta = json.loads((d / "meta.json").read_text(encoding="utf-8"))
@@ -77,16 +140,44 @@ async def create_run(
             "gstr2b_bytes": (d / "gstr2b.json").read_bytes(), "gstr2b_name": "gstr2b.json",
             "buyer_gstin": buyer_gstin or meta["buyer_gstin"], "period": period or meta.get("period"),
             "label": meta.get("title", scenario_id)}
+        problems = validate_gstin(inputs["buyer_gstin"])
     else:
         if not (register and gstr2b and buyer_gstin):
             raise HTTPException(422, "provide scenario_id, or register + gstr2b files and buyer_gstin")
+        problems = validate_gstin(buyer_gstin)
+        if problems:
+            raise HTTPException(400, f"Invalid buyer_gstin: {'; '.join(problems)}")
+
+        reg_name = register.filename or "register.csv"
+        g2b_name = gstr2b.filename or "gstr2b.json"
+        if not reg_name.lower().endswith((".csv", ".xlsx")):
+            raise HTTPException(400, "register file must be .csv or .xlsx")
+        if not g2b_name.lower().endswith(".json"):
+            raise HTTPException(400, "gstr2b file must be .json")
+
+        max_bytes = config.max_upload_bytes()
+        reg_bytes = await register.read()
+        g2b_bytes = await gstr2b.read()
+        if not reg_bytes or not g2b_bytes:
+            raise HTTPException(400, "uploaded file is empty")
+        if len(reg_bytes) > max_bytes or len(g2b_bytes) > max_bytes:
+            raise HTTPException(413, f"file exceeds maximum allowed size of {max_bytes} bytes")
+
+        max_rows = config.max_invoice_rows()
+        try:
+            _, reg_rows = parsers._read_rows(reg_bytes, reg_name)
+        except Exception:
+            raise HTTPException(400, "register file could not be parsed")
+        if len(reg_rows) > max_rows:
+            raise HTTPException(400, f"register exceeds maximum of {max_rows} rows")
+        if _count_gstr2b_invoices(g2b_bytes) > max_rows:
+            raise HTTPException(400, f"gstr2b exceeds maximum of {max_rows} invoices")
+
         inputs = {
-            "register_bytes": await register.read(), "register_name": register.filename or "register.csv",
-            "gstr2b_bytes": await gstr2b.read(), "gstr2b_name": gstr2b.filename or "gstr2b.json",
+            "register_bytes": reg_bytes, "register_name": reg_name,
+            "gstr2b_bytes": g2b_bytes, "gstr2b_name": g2b_name,
             "buyer_gstin": buyer_gstin, "period": period, "label": "uploaded files"}
 
-    problems = validate_gstin(inputs["buyer_gstin"])
-    store = get_store()
     run_id = store.create_run({"label": inputs["label"], "buyer_gstin": inputs["buyer_gstin"],
                                "period": inputs["period"], "buyer_gstin_problems": problems})
     background.add_task(run_pipeline, run_id, inputs, store, get_router(store))
@@ -160,17 +251,21 @@ def _build_xlsx(run: dict, events: list[dict]) -> bytes:
                 ("In GSTR-2B only", r["unmatched_gstr2b"]), ("Confidence", r["confidence"]),
                 ("Explanations by", r["explanation_source"]),
                 ("Note", "Prototype output on the supplied data; not a filing and not tax advice.")]:
-        ws.append(row)
+        ws.append([_safe_cell(c) for c in row])
     fl = wb.create_sheet("Flags")
     fl.append(["flag_id", "invoice", "rule", "severity", "itc_at_risk", "human_decision", "explanation", "evidence"])
     for f in r["flags"]:
-        fl.append([f["flag_id"], f["invoice_ref"], f["rule_id"], f["severity"], f["itc_at_risk"],
-                   run["approvals"].get(f["flag_id"], ""), r["explanations"].get(f["flag_id"], ""),
-                   json.dumps(f["evidence"], default=str)])
+        fl.append([_safe_cell(c) for c in [
+            f["flag_id"], f["invoice_ref"], f["rule_id"], f["severity"], f["itc_at_risk"],
+            run["approvals"].get(f["flag_id"], ""), r["explanations"].get(f["flag_id"], ""),
+            json.dumps(f["evidence"], default=str),
+        ]])
     au = wb.create_sheet("Audit trail")
     au.append(["seq", "agent", "step", "status", "payload"])
     for e in events:
-        au.append([e["seq"], e["agent"], e["step"], e["status"], json.dumps(e["payload"], default=str)[:2000]])
+        au.append([_safe_cell(c) for c in [
+            e["seq"], e["agent"], e["step"], e["status"], json.dumps(e["payload"], default=str)[:2000],
+        ]])
     buf = io.BytesIO()
     wb.save(buf)
     return buf.getvalue()

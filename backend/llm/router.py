@@ -119,6 +119,14 @@ class LLMRouter:
                     pass
 
         order = [prefer] + [p for p in self.providers if p != prefer]
+        if any(self.providers.get(n) and self.providers[n].configured() for n in order):
+            if self.store and not self.store.try_consume_llm_quota(config.max_daily_llm_calls()):
+                return LLMResult(
+                    None, "none", int((time.time() - t0) * 1000), degraded=True,
+                    fallback_reason="quota_guard",
+                    attempts=[{"provider": "quota_guard", "outcome": "cap_reached"}],
+                )
+
         attempts: list[dict] = []
         reason: Optional[str] = None
         for name in order:
