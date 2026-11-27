@@ -73,12 +73,39 @@ def test_supply_intra_and_inter():
 # --- blocked credits ----------------------------------------------------
 def test_blocked_credits_unverified_is_warn_and_verified_is_block():
     rules = load_rules()
+    assert len(rules) == 9
+    assert all(r["verified_by"] == "ACHEEV" and r["verified_on"] == "2026-11-27" for r in rules)
+
+    # Verified rules in cbic_rules.yaml produce "block"
     f = check_blocked_credits(inv(description="Staff canteen food"), rules)
-    assert f[0].rule_id == "S17_5_FOOD_BEVERAGE" and f[0].severity == "warn" and not f[0].evidence["rule_verified"]
-    verified = [{**r, "verified_by": "Tester", "verified_on": "2026-11-26"} for r in rules]
-    assert check_blocked_credits(inv(description="Staff canteen food"), verified)[0].severity == "block"
+    assert f[0].rule_id == "S17_5_B_FOOD" and f[0].severity == "block" and f[0].evidence["rule_verified"]
+
+    # Unverified rule (verified_by: PENDING) produces "warn"
+    unverified = [{**r, "verified_by": "PENDING", "verified_on": None} for r in rules]
+    uf = check_blocked_credits(inv(description="Staff canteen food"), unverified)
+    assert uf[0].severity == "warn" and not uf[0].evidence["rule_verified"]
+
     assert check_blocked_credits(inv(description="Office chairs"), rules) == []
     assert check_blocked_credits(inv(), rules) == []
+
+
+@pytest.mark.parametrize("desc,expected_rule", [
+    ("Motor vehicle hire for passenger car", "S17_5_A_VEHICLES"),
+    ("Car insurance and vehicle servicing", "S17_5_AB_VEH_SVC"),
+    ("Staff canteen food supplies", "S17_5_B_FOOD"),
+    ("Annual club membership fee", "S17_5_B_CLUB"),
+    ("Employee leave travel benefit", "S17_5_B_TRAVEL"),
+    ("Works contract for building construction", "S17_5_C_D_CONSTRUCTION"),
+    ("Corporate social responsibility CSR spend", "S17_5_FA_CSR"),
+    ("Goods for personal consumption", "S17_5_G_PERSONAL"),
+    ("Free sample distribution and gifts", "S17_5_H_GIFTS_LOST"),
+])
+def test_blocked_credits_all_nine_rules(desc, expected_rule):
+    rules = load_rules()
+    flags = check_blocked_credits(inv(description=desc), rules)
+    assert [f.rule_id for f in flags] == [expected_rule]
+    assert flags[0].severity == "block"
+    assert flags[0].evidence["rule_verified"] is True
 
 
 # --- reconcile ----------------------------------------------------------

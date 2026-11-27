@@ -21,13 +21,13 @@ PERIOD = "2026-10"
 # state, PAN, rate %, HSN, description. Buyer is in state 27, so suppliers in 27 are intra-state.
 SUPPLIERS = [
     ("27", "AAACA1001A", 18, "4820", "Office supplies"),
-    ("27", "AAACB1002B", 12, "7318", "Steel fasteners"),
+    ("27", "AAACB1002B", 5, "7318", "Steel fasteners"),
     ("27", "AAACC1003C", 5, "4819", "Packaging material"),
     ("27", "AAACD1004D", 18, "9983", "Software subscription"),
     ("27", "AAACE1005E", 18, "8471", "Computer peripherals"),
     ("29", "AAACF1006F", 18, "9965", "Freight services"),
-    ("24", "AAACG1007G", 12, "4911", "Printing services"),
-    ("07", "AAACH1008H", 28, "6907", "Ceramic tiles"),
+    ("24", "AAACG1007G", 5, "4911", "Printing services"),
+    ("07", "AAACH1008H", 18, "6907", "Ceramic tiles"),
     ("27", "AAACJ1009J", 18, "3402", "Cleaning chemicals"),
     ("27", "AAACK1010K", 5, "5208", "Cotton fabric"),
     ("27", "AAACL1011L", 18, "9987", "Maintenance services"),  # used once only, for the odd-rate case
@@ -150,11 +150,11 @@ def violations():
         r = b.add(si, 10000 + si * 1000, gstin=corrupt(gstin_of(si)))
         b.expect(b.ref(r), "GSTIN_INVALID", "block", b.tax_of(r))
     r = b.add(0, 8000, desc="Annual club membership fee")
-    b.expect(b.ref(r), "S17_5_CLUB_MEMBERSHIP", "warn")
+    b.expect(b.ref(r), "S17_5_B_CLUB", "block", b.tax_of(r))
     r = b.add(4, 6000, desc="Staff canteen food supplies")
-    b.expect(b.ref(r), "S17_5_FOOD_BEVERAGE", "warn")
+    b.expect(b.ref(r), "S17_5_B_FOOD", "block", b.tax_of(r))
     r = b.add(8, 30000, desc="Motor vehicle hire for passenger car")
-    b.expect(b.ref(r), "S17_5_MOTOR_VEHICLES", "warn")
+    b.expect(b.ref(r), "S17_5_A_VEHICLES", "block", b.tax_of(r))
     for k in range(3):  # tax lower than taxable x stated rate
         r = b.add(0, 10000 + k * 2000, tax={"cgst": 700.0 + k * 100, "sgst": 700.0 + k * 100, "igst": 0.0})
         b.expect(b.ref(r), "ARITH_TAX_MISMATCH", "warn")
@@ -202,7 +202,7 @@ def complex_():
     b.expect(b.ref(r), "GSTIN_INVALID", "block", b.tax_of(r))
     r = b.add(0, 10000, tax={"cgst": 650.0, "sgst": 650.0, "igst": 0.0})
     b.expect(b.ref(r), "ARITH_TAX_MISMATCH", "warn")
-    r = b.add(4, 10000, rate=12)  # same supplier and HSN, different rate from its other invoices
+    r = b.add(4, 10000, rate=5)  # same supplier and HSN, different rate from its other invoices
     b.expect(b.ref(r), "RATE_HSN_INCONSISTENT", "info")
     b.write("complex", "Complex month", "40 invoices with duplicates, near-identical invoice numbers, period-boundary dates, partial matches and GSTR-2B-only entries.", 3)
 

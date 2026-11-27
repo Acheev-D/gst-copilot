@@ -1,29 +1,72 @@
 # Verified rule set for ITC checks. KEEP THIS SMALL (8-10 rules).
 #
 # Every entry must be checked by a human against the official CBIC / GST portal text before the demo.
+# Source: https://taxinformation.cbic.gov.in/content/html/tax_repository/gst/acts/2017_CGST_act/active/chapter5/section17_v1.00.html
 # Until verified_by is set to a name (not PENDING), the engine reports a rule's findings as "warn"
 # and labels them unverified in the evidence; once verified, findings become "block".
 #
 # Matching is keyword-based on the invoice description (case-insensitive substring).
 # The keywords below are a starting point for the prototype, not legal interpretation.
 rules:
-  - id: S17_5_MOTOR_VEHICLES
-    title: Credit on motor vehicles for passenger transport may be blocked
+  - id: S17_5_A_VEHICLES
+    title: Credit on motor vehicles for passenger transport (seating capacity <= 13) may be blocked
     citation: "CGST Act 2017, Section 17(5)(a) -- VERIFY against official text"
-    verified_on: null
-    verified_by: PENDING
-    keywords: ["motor vehicle", "passenger car", "passenger vehicle"]
+    verified_on: "2026-11-27"
+    verified_by: "ACHEEV"
+    keywords: ["motor vehicle", "passenger car", "passenger vehicle", "car purchase", "sedan", "suv"]
 
-  - id: S17_5_FOOD_BEVERAGE
-    title: Credit on food, beverages and catering may be blocked
-    citation: "CGST Act 2017, Section 17(5)(b) -- VERIFY against official text"
-    verified_on: null
-    verified_by: PENDING
-    keywords: ["food", "beverage", "catering", "canteen"]
+  - id: S17_5_AB_VEH_SVC
+    title: Credit on general insurance, servicing, repair and maintenance of blocked motor vehicles/vessels/aircraft may be blocked
+    citation: "CGST Act 2017, Section 17(5)(ab) -- VERIFY against official text"
+    verified_on: "2026-11-27"
+    verified_by: "ACHEEV"
+    keywords: ["vehicle insurance", "car insurance", "vehicle servicing", "vehicle repair", "vehicle maintenance", "car servicing", "car repair"]
 
-  - id: S17_5_CLUB_MEMBERSHIP
-    title: Credit on club memberships may be blocked
-    citation: "CGST Act 2017, Section 17(5)(b) -- VERIFY against official text"
-    verified_on: null
-    verified_by: PENDING
-    keywords: ["club membership", "membership fee"]
+  - id: S17_5_B_FOOD
+    title: Credit on food, beverages, outdoor catering, beauty treatment, health services, cosmetic and plastic surgery may be blocked
+    citation: "CGST Act 2017, Section 17(5)(b)(i) -- VERIFY against official text"
+    verified_on: "2026-11-27"
+    verified_by: "ACHEEV"
+    keywords: ["food", "beverage", "catering", "canteen", "outdoor catering", "restaurant", "meal"]
+
+  - id: S17_5_B_CLUB
+    title: Credit on membership of a club, health and fitness centre may be blocked
+    citation: "CGST Act 2017, Section 17(5)(b)(ii) -- VERIFY against official text"
+    verified_on: "2026-11-27"
+    verified_by: "ACHEEV"
+    keywords: ["club membership", "membership fee", "health and fitness", "fitness centre", "gym membership"]
+
+  - id: S17_5_B_TRAVEL
+    title: Credit on travel benefits extended to employees on vacation (leave/home travel concession) may be blocked
+    citation: "CGST Act 2017, Section 17(5)(b)(iii) -- VERIFY against official text"
+    verified_on: "2026-11-27"
+    verified_by: "ACHEEV"
+    keywords: ["travel benefit", "leave travel", "home travel concession", "ltc", "holiday travel"]
+
+  - id: S17_5_C_D_CONSTRUCTION
+    title: Credit on works contract services and goods/services for construction of immovable property may be blocked
+    citation: "CGST Act 2017, Section 17(5)(c)-(d) -- VERIFY against official text"
+    verified_on: "2026-11-27"
+    verified_by: "ACHEEV"
+    keywords: ["works contract", "immovable property", "building construction", "civil construction", "office renovation"]
+
+  - id: S17_5_FA_CSR
+    title: Credit on goods or services received for Corporate Social Responsibility (CSR) activities may be blocked
+    citation: "CGST Act 2017, Section 17(5)(fa) -- VERIFY against official text"
+    verified_on: "2026-11-27"
+    verified_by: "ACHEEV"
+    keywords: ["corporate social responsibility", "csr activity", "csr expenditure", "csr spend"]
+
+  - id: S17_5_G_PERSONAL
+    title: Credit on goods or services used for personal consumption may be blocked
+    citation: "CGST Act 2017, Section 17(5)(g) -- VERIFY against official text"
+    verified_on: "2026-11-27"
+    verified_by: "ACHEEV"
+    keywords: ["personal consumption", "personal use", "private use"]
+
+  - id: S17_5_H_GIFTS_LOST
+    title: Credit on goods lost, stolen, destroyed, written off or disposed of by way of gift or free samples may be blocked
+    citation: "CGST Act 2017, Section 17(5)(h) -- VERIFY against official text"
+    verified_on: "2026-11-27"
+    verified_by: "ACHEEV"
+    keywords: ["free sample", "gift item", "gifts", "stolen goods", "destroyed goods", "written off", "lost goods"]

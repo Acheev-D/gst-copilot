@@ -46,10 +46,10 @@ expected = {
         f"{bad_gstin}/INV-002:GSTIN_INVALID": "block",
         f"{sup[3]}/INV-003:ARITH_TAX_MISMATCH": "warn",
         f"{sup[4]}/INV-004:RECON_MISSING_IN_2B": "block",
-        f"{sup[5]}/INV-005:S17_5_FOOD_BEVERAGE": "warn",
+        f"{sup[5]}/INV-005:S17_5_B_FOOD": "block",
     },
     "matched": 4, "unmatched_register": 1, "unmatched_gstr2b": 0,
-    "total_register_itc": 6210.0, "at_risk_itc": 3060.0, "eligible_itc": 3150.0,
+    "total_register_itc": 6210.0, "at_risk_itc": 3210.0, "eligible_itc": 3000.0,
 }
 (OUT / "expected_results.json").write_text(json.dumps(expected, indent=2), encoding="utf-8")
 print("wrote", OUT)

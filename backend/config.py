@@ -9,10 +9,9 @@ SCENARIOS_DIR = BASE_DIR / "data" / "scenarios"
 # Rounding tolerance in rupees for arithmetic and reconciliation comparisons.
 TOLERANCE = 1.0
 
-# Slabs the rate-sanity check accepts. VERIFY against the current GST rate notifications
-# before the demo; this is a permissive union of historical and current slabs, not a claim
-# about any HSN code's rate. Override with env STATUTORY_SLABS="0,5,18,40".
-DEFAULT_SLABS = [0, 0.1, 0.25, 1.5, 3, 5, 12, 18, 28, 40]
+# Slabs the rate-sanity check accepts (GST 2.0 slabs effective 22 Sep 2025 per PIB NoteId 155151 & PRID 2279318).
+# Override with env STATUTORY_SLABS="0,5,18,40".
+DEFAULT_SLABS = [0.0, 5.0, 18.0, 40.0]
 
 
 def statutory_slabs() -> list[float]:

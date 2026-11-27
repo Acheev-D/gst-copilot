@@ -3,12 +3,12 @@
     "27AAACT2222B1Z0/INV-002:GSTIN_INVALID": "block",
     "27AAACU3333C1ZS/INV-003:ARITH_TAX_MISMATCH": "warn",
     "27AAACV4444D1ZJ/INV-004:RECON_MISSING_IN_2B": "block",
-    "27AAACW5555E1ZA/INV-005:S17_5_FOOD_BEVERAGE": "warn"
+    "27AAACW5555E1ZA/INV-005:S17_5_B_FOOD": "block"
   },
   "matched": 4,
   "unmatched_register": 1,
   "unmatched_gstr2b": 0,
   "total_register_itc": 6210.0,
-  "at_risk_itc": 3060.0,
-  "eligible_itc": 3150.0
+  "at_risk_itc": 3210.0,
+  "eligible_itc": 3000.0
 }

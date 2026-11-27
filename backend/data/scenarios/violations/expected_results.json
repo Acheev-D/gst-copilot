@@ -3,9 +3,9 @@
     "27AAACA1001A1Z0/S1/0004:GSTIN_INVALID": "block",
     "27AAACE1005E1Z0/S5/0003:GSTIN_INVALID": "block",
     "27AAACJ1009J1Z0/S9/0003:GSTIN_INVALID": "block",
-    "27AAACA1001A1ZV/S1/0005:S17_5_CLUB_MEMBERSHIP": "warn",
-    "27AAACE1005E1ZF/S5/0004:S17_5_FOOD_BEVERAGE": "warn",
-    "27AAACJ1009J1ZV/S9/0004:S17_5_MOTOR_VEHICLES": "warn",
+    "27AAACA1001A1ZV/S1/0005:S17_5_B_CLUB": "block",
+    "27AAACE1005E1ZF/S5/0004:S17_5_B_FOOD": "block",
+    "27AAACJ1009J1ZV/S9/0004:S17_5_A_VEHICLES": "block",
     "27AAACA1001A1ZV/S1/0006:ARITH_TAX_MISMATCH": "warn",
     "27AAACA1001A1ZV/S1/0007:ARITH_TAX_MISMATCH": "warn",
     "27AAACA1001A1ZV/S1/0008:ARITH_TAX_MISMATCH": "warn",
@@ -20,7 +20,7 @@
   "matched": 38,
   "unmatched_register": 2,
   "unmatched_gstr2b": 0,
-  "total_register_itc": 108697.0,
-  "at_risk_itc": 10280.0,
-  "eligible_itc": 98417.0
+  "total_register_itc": 97420.0,
+  "at_risk_itc": 18200.0,
+  "eligible_itc": 79220.0
 }

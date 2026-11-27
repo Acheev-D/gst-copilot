@@ -15,9 +15,15 @@ export const RULE_TITLES: Record<string, string> = {
   RATE_HSN_INCONSISTENT: 'Rate differs from supplier’s other invoices',
   SUPPLY_IGST_ON_INTRASTATE: 'IGST charged within one state',
   SUPPLY_CGST_SGST_ON_INTERSTATE: 'CGST/SGST charged across states',
-  S17_5_MOTOR_VEHICLES: 'Section 17(5): motor vehicles',
-  S17_5_FOOD_BEVERAGE: 'Section 17(5): food and beverages',
-  S17_5_CLUB_MEMBERSHIP: 'Section 17(5): club membership',
+  S17_5_A_VEHICLES: 'Section 17(5)(a): motor vehicles (<=13 seats)',
+  S17_5_AB_VEH_SVC: 'Section 17(5)(ab): vehicle insurance & servicing',
+  S17_5_B_FOOD: 'Section 17(5)(b)(i): food, beverages & catering',
+  S17_5_B_CLUB: 'Section 17(5)(b)(ii): club & fitness membership',
+  S17_5_B_TRAVEL: 'Section 17(5)(b)(iii): employee travel benefits',
+  S17_5_C_D_CONSTRUCTION: 'Section 17(5)(c)-(d): works contract & construction',
+  S17_5_FA_CSR: 'Section 17(5)(fa): CSR expenditure',
+  S17_5_G_PERSONAL: 'Section 17(5)(g): personal consumption',
+  S17_5_H_GIFTS_LOST: 'Section 17(5)(h): gifts, samples & lost goods',
 }
 
 export const ruleTitle = (id: string) => RULE_TITLES[id] ?? id.replaceAll('_', ' ').toLowerCase()
