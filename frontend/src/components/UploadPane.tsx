@@ -23,8 +23,8 @@ const field =
 /** Small icon for scenario cards */
 function ScenarioIcon({ id }: { id: string }) {
   if (id === 'violations') return <span className="text-stamp">⚠</span>
-  if (id === 'complex') return <span className="text-caution">⟳</span>
-  if (id === 'clean') return <span className="text-ledger">✓</span>
+  if (id === 'complex')    return <span className="text-caution">⟳</span>
+  if (id === 'clean')      return <span className="text-ledger">✓</span>
   return <span className="text-wire">◈</span>
 }
 
@@ -33,7 +33,6 @@ export default function UploadPane(p: Props) {
   const isUpload = inputTab === 'upload'
   const canRun = !p.busy && (isUpload ? !!(p.register && p.gstr2b && p.buyerGstin.trim()) : p.scenarioId !== null)
 
-  /* Switch to demo tab if user clicks scenario */
   const pickScenario = (id: string) => {
     p.setScenarioId(id)
     setInputTab('demo')
@@ -79,8 +78,11 @@ export default function UploadPane(p: Props) {
                 return (
                   <label
                     key={s.id}
-                    className={`cursor-pointer rounded-sm border px-3 py-2.5 transition-colors ${
-                      on ? 'border-ink bg-white shadow-[2px_2px_0_var(--color-ink)]' : 'border-line bg-sheet hover:border-muted'
+                    /* [5] Active-ring / elevation on selected card */
+                    className={`cursor-pointer rounded-sm border px-3 py-2.5 transition-all ${
+                      on
+                        ? 'border-ink bg-white shadow-[2px_2px_0_var(--color-ink)] ring-1 ring-ink/20'
+                        : 'border-line bg-sheet hover:border-muted hover:shadow-sm'
                     }`}
                   >
                     <input
@@ -95,7 +97,10 @@ export default function UploadPane(p: Props) {
                       <span className="text-sm font-semibold">{s.title}</span>
                     </div>
                     <span className="mt-0.5 block text-xs leading-snug text-muted">{s.description}</span>
-                    {meta && <span className="mt-1 block font-mono text-[10px] text-muted/70">{meta}</span>}
+                    {meta && (
+                      /* [5] tabular-nums on the metadata count */
+                      <span className="mt-1 block font-mono text-[10px] text-muted/70 tabular-nums">{meta}</span>
+                    )}
                   </label>
                 )
               })}
@@ -140,7 +145,7 @@ export default function UploadPane(p: Props) {
         </div>
       )}
 
-      {/* ── Empty-state guide (before first run) ─────────────────────── */}
+      {/* ── Empty-state guide ─────────────────────────────────────────── */}
       {!p.busy && (inputTab === 'demo' ? p.scenarioId !== null : canRun) && (
         <div className="rounded-sm border border-dashed border-line bg-sheet p-3 text-xs text-muted leading-relaxed">
           <p className="font-semibold text-ink mb-1">How it works</p>
