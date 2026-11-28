@@ -1,6 +1,12 @@
 import type { AgentEvent, Decision, RunState, Scenario } from './types'
 
-const API: string = (import.meta.env.VITE_API_URL as string | undefined) ?? ''
+function normalizeApiBase(raw?: string): string {
+  const s = (raw ?? '').trim()
+  const md = s.match(/^\[.*?\]\((https?:\/\/[^)]+)\)$/)
+  return (md ? md[1] : s).replace(/\/+$/, '')
+}
+
+const API: string = normalizeApiBase(import.meta.env.VITE_API_URL as string | undefined)
 
 async function json<T>(res: Response): Promise<T> {
   if (!res.ok) {

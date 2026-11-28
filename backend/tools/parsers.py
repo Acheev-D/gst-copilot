@@ -5,7 +5,7 @@ import json
 import re
 from collections import Counter
 from dataclasses import dataclass, field
-from datetime import datetime
+from datetime import date, datetime
 from typing import Optional
 
 from models import InvoiceRecord
@@ -57,7 +57,11 @@ def map_headers(headers: list[str], override: Optional[dict] = None) -> dict[str
 def parse_date(value) -> str:
     if isinstance(value, datetime):
         return value.date().isoformat()
+    if isinstance(value, date):
+        return value.isoformat()
     s = str(value).strip()
+    if len(s) > 10 and s[10] in (" ", "T") and re.match(r"^\d{4}-\d{2}-\d{2}", s):
+        s = s[:10]
     for fmt in ("%Y-%m-%d", "%d-%m-%Y", "%d/%m/%Y", "%d-%b-%Y", "%d %b %Y", "%d.%m.%Y"):
         try:
             return datetime.strptime(s[:11] if fmt == "%d-%b-%Y" else s, fmt).date().isoformat()

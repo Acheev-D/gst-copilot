@@ -3,9 +3,9 @@
 Zero-cost deployment using **Render** (free web service for FastAPI backend) and **Vercel** (free hobby tier for Vite + React frontend), with **Hugging Face Spaces** documented as a fallback.
 
 ## Live URLs
-- **Frontend (Vercel):** `<TO_FILL_VERCEL_URL>`
-- **Backend (Render):** `<TO_FILL_RENDER_URL>`
-- **GitHub Repo (`Acheev-D`):** `<TO_FILL_GITHUB_REPO_URL>`
+- **Frontend (Vercel):** https://gst-copilot-pearl.vercel.app
+- **Backend (Render):** https://gst-copilot-t254.onrender.com
+- **GitHub Repo (`Acheev-D`):** https://github.com/Acheev-D/gst-copilot
 
 ---
 
@@ -100,6 +100,7 @@ If Render free tier is unavailable:
 ---
 
 ## Troubleshooting & Free-Tier Limits
+- **Stuck on "Waiting for the server…" (404 on `/api/health`):** Ensure `VITE_API_URL` in Vercel is set to the plain URL `https://gst-copilot-t254.onrender.com` (not a Markdown `[url](url)` link, and no trailing slash). `frontend/src/lib/api.ts` also normalizes accidental Markdown links as a safeguard.
 - **CORS error in browser:** Ensure `CORS_ORIGINS` on Render matches the exact `https://...` Vercel origin with no trailing slash.
 - **Cold start timeout:** First request after idle takes 30–60s on Render free tier; the frontend retries `/api/health` automatically.
 - **Rate limits:** Gemini Flash free tier & Groq free tier (30 RPM / 8K TPM on `openai/gpt-oss-20b`); SQLite LLM cache prevents repeat calls for identical prompts while the instance is warm.

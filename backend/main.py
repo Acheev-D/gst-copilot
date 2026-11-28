@@ -65,8 +65,10 @@ def _count_gstr2b_invoices(raw: bytes) -> int:
         raise HTTPException(400, "gstr2b file is not valid JSON")
     if isinstance(data, dict) and isinstance(data.get("invoices"), list):
         return len(data["invoices"])
-    if isinstance(data, dict) and isinstance(data.get("b2b"), list):
-        return sum(len(sup.get("inv", [])) for sup in data["b2b"] if isinstance(sup, dict))
+    if isinstance(data, dict):
+        b2b = ((data.get("data") or {}).get("docdata") or {}).get("b2b") or data.get("b2b")
+        if isinstance(b2b, list):
+            return sum(len(sup.get("inv", [])) for sup in b2b if isinstance(sup, dict))
     return 0
 
 
