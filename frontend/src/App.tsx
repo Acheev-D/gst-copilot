@@ -107,17 +107,26 @@ export default function App() {
     [runId, decisions],
   )
 
+  /* ── Loading / error screen ───────────────────────────────────────────── */
   if (server !== 'ready') {
     return (
       <main className="grid min-h-full place-items-center p-6">
         <div className="max-w-sm text-center">
-          <h1 className="text-xl font-semibold">ITC Audit Copilot</h1>
+          <div className="mb-4 inline-flex items-center gap-2">
+            <svg width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden="true">
+              <rect x="1" y="1" width="20" height="20" rx="4" stroke="currentColor" strokeWidth="1.5" />
+              <path d="M6 11h10M11 6v10" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+            </svg>
+            <span className="text-xl font-semibold tracking-tight">ITC Audit Copilot</span>
+          </div>
           {server === 'waking' ? (
             <>
               <p className="mt-3 text-sm text-muted">
                 Starting the audit server. Free hosting can take up to a minute to wake up.
               </p>
-              <p className="beat mt-2 font-mono text-xs text-wire">Waiting for the server… {attempt > 0 ? `${attempt * 1.5}s` : ''}</p>
+              <p className="beat mt-3 font-mono text-xs text-wire">
+                Connecting… {attempt > 0 ? `${attempt * 1.5}s` : ''}
+              </p>
             </>
           ) : (
             <>
@@ -125,7 +134,7 @@ export default function App() {
               <button
                 type="button"
                 onClick={() => window.location.reload()}
-                className="mt-3 rounded-sm bg-ink px-4 py-2 text-sm font-semibold text-white"
+                className="mt-4 rounded-sm bg-ink px-5 py-2.5 text-sm font-semibold text-white hover:opacity-90"
               >
                 Try again
               </button>
@@ -136,6 +145,7 @@ export default function App() {
     )
   }
 
+  /* ── Tab definitions ──────────────────────────────────────────────────── */
   const tabs: { id: Tab; label: string }[] = [
     { id: 'input', label: 'Input' },
     { id: 'trace', label: 'Audit tape' },
@@ -145,11 +155,26 @@ export default function App() {
 
   return (
     <div className="mx-auto flex min-h-full max-w-[1500px] flex-col px-4 pb-4 sm:px-6">
-      <header className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 py-4">
-        <h1 className="text-xl font-semibold tracking-tight">ITC Audit Copilot</h1>
-        <p className="text-sm text-muted">Reconcile your purchase register with GSTR-2B. Every number is checked in code.</p>
+      {/* ── Slim header ──────────────────────────────────────────────── */}
+      <header className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 py-3 border-b border-line mb-3">
+        <div className="flex items-center gap-3">
+          <svg width="20" height="20" viewBox="0 0 22 22" fill="none" aria-hidden="true" className="shrink-0 text-ink">
+            <rect x="1" y="1" width="20" height="20" rx="4" stroke="currentColor" strokeWidth="1.5" />
+            <path d="M6 11h10M11 6v10" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+          </svg>
+          <h1 className="text-base font-semibold tracking-tight">ITC Audit Copilot</h1>
+          <span className="hidden sm:inline-flex items-center rounded-full border border-line bg-sheet px-2 py-0.5 text-[10px] font-medium text-muted tracking-wide">
+            Prototype · Synthetic Data
+          </span>
+        </div>
+        {/* Server status pill */}
+        <div className="flex items-center gap-1.5 text-xs text-ledger font-medium">
+          <span className="h-1.5 w-1.5 rounded-full bg-ledger" />
+          Server ready
+        </div>
       </header>
 
+      {/* ── Global error banner ───────────────────────────────────────── */}
       {error && (
         <p role="alert" className="mb-3 flex items-start justify-between gap-3 rounded-sm border border-stamp/50 bg-stamp/5 p-3 text-sm text-stamp">
           <span>{error}</span>
@@ -157,6 +182,7 @@ export default function App() {
         </p>
       )}
 
+      {/* ── Mobile tab nav ────────────────────────────────────────────── */}
       <nav className="mb-3 flex gap-1 lg:hidden" aria-label="Sections">
         {tabs.map((t) => (
           <button
@@ -171,7 +197,8 @@ export default function App() {
         ))}
       </nav>
 
-      <main className="grid flex-1 gap-6 lg:grid-cols-[minmax(0,300px)_minmax(0,1fr)_minmax(0,1.15fr)] lg:items-stretch">
+      {/* ── 3-column layout ───────────────────────────────────────────── */}
+      <main className="grid flex-1 gap-4 lg:grid-cols-[minmax(0,300px)_minmax(0,1fr)_minmax(0,1.15fr)] lg:items-stretch">
         <div className={show('input')}>
           <UploadPane
             scenarios={scenarios}
@@ -194,6 +221,11 @@ export default function App() {
           <ReportPane runId={runId} run={run} pkg={run?.result ?? null} decisions={decisions} onDecide={onDecide} saving={saving} />
         </div>
       </main>
+
+      {/* ── Slim footer ───────────────────────────────────────────────── */}
+      <footer className="mt-4 border-t border-line pt-3 pb-1 text-center text-[11px] text-muted">
+        Prototype on synthetic sample data · Recommends; a human approves · Not tax advice or a GST filing
+      </footer>
     </div>
   )
 }
