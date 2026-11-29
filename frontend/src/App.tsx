@@ -1,4 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
+import AboutSection from './components/AboutSection'
+import LaunchScreen from './components/LaunchScreen'
 import ReportPane from './components/ReportPane'
 import TracePane from './components/TracePane'
 import UploadPane from './components/UploadPane'
@@ -9,7 +11,7 @@ type Tab = 'input' | 'trace' | 'report'
 
 export default function App() {
   const [server, setServer] = useState<'waking' | 'ready' | 'down'>('waking')
-  const [attempt, setAttempt] = useState(0)
+  const [launched, setLaunched] = useState(false)
   const [scenarios, setScenarios] = useState<Scenario[]>([])
   const [scenarioId, setScenarioId] = useState<string | null>('violations')
   const [buyerGstin, setBuyerGstin] = useState('')
@@ -28,7 +30,7 @@ export default function App() {
 
   useEffect(() => {
     let alive = true
-    waitForServer((n) => alive && setAttempt(n)).then(async (ok) => {
+    waitForServer(() => {}).then(async (ok) => {
       if (!alive) return
       if (!ok) return setServer('down')
       try {
@@ -107,39 +109,24 @@ export default function App() {
     [runId, decisions],
   )
 
-  /* ── Loading / error screen ───────────────────────────────────────────── */
-  if (server !== 'ready') {
+  /* ── Launch screen (shown until animation + server both ready) ─────────── */
+  if (!launched) {
+    return <LaunchScreen serverState={server} onDone={() => setLaunched(true)} />
+  }
+
+  /* ── Post-launch server-down fallback ─────────────────────────────────── */
+  if (server === 'down') {
     return (
       <main className="grid min-h-full place-items-center p-6">
         <div className="max-w-sm text-center">
-          <div className="mb-4 inline-flex items-center gap-2">
-            <svg width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden="true">
-              <rect x="1" y="1" width="20" height="20" rx="4" stroke="currentColor" strokeWidth="1.5" />
-              <path d="M6 11h10M11 6v10" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-            </svg>
-            <span className="text-xl font-semibold tracking-tight">ITC Audit Copilot</span>
-          </div>
-          {server === 'waking' ? (
-            <>
-              <p className="mt-3 text-sm text-muted">
-                Starting the audit server. Free hosting can take up to a minute to wake up.
-              </p>
-              <p className="beat mt-3 font-mono text-xs text-wire">
-                Connecting… {attempt > 0 ? `${attempt * 1.5}s` : ''}
-              </p>
-            </>
-          ) : (
-            <>
-              <p className="mt-3 text-sm text-stamp">The audit server did not respond.</p>
-              <button
-                type="button"
-                onClick={() => window.location.reload()}
-                className="mt-4 rounded-sm bg-ink px-5 py-2.5 text-sm font-semibold text-white hover:opacity-90"
-              >
-                Try again
-              </button>
-            </>
-          )}
+          <p className="text-sm text-stamp">The audit server did not respond.</p>
+          <button
+            type="button"
+            onClick={() => window.location.reload()}
+            className="mt-4 rounded-sm bg-ink px-5 py-2.5 text-sm font-semibold text-white hover:opacity-90"
+          >
+            Try again
+          </button>
         </div>
       </main>
     )
@@ -167,10 +154,19 @@ export default function App() {
             Prototype · Synthetic Data
           </span>
         </div>
-        {/* Server status pill */}
-        <div className="flex items-center gap-1.5 text-xs text-ledger font-medium">
-          <span className="h-1.5 w-1.5 rounded-full bg-ledger" />
-          Server ready
+        <div className="flex items-center gap-4">
+          {/* About anchor — smooth-scrolls to the About section */}
+          <a
+            href="#about"
+            className="text-xs text-muted hover:text-ink transition-colors underline-offset-2 hover:underline"
+          >
+            About
+          </a>
+          {/* Server status pill */}
+          <div className="flex items-center gap-1.5 text-xs text-ledger font-medium">
+            <span className="h-1.5 w-1.5 rounded-full bg-ledger" />
+            Server ready
+          </div>
         </div>
       </header>
 
@@ -197,7 +193,7 @@ export default function App() {
         ))}
       </nav>
 
-      {/* ── 3-column layout ───────────────────────────────────────────── */}
+      {/* ── 3-column workspace ────────────────────────────────────────── */}
       <main className="grid flex-1 gap-4 lg:grid-cols-[minmax(0,300px)_minmax(0,1fr)_minmax(0,1.15fr)] lg:items-stretch">
         <div className={show('input')}>
           <UploadPane
@@ -221,6 +217,9 @@ export default function App() {
           <ReportPane runId={runId} run={run} pkg={run?.result ?? null} decisions={decisions} onDecide={onDecide} saving={saving} />
         </div>
       </main>
+
+      {/* ── About section (below the fold) ───────────────────────────── */}
+      <AboutSection />
 
       {/* ── Slim footer ───────────────────────────────────────────────── */}
       <footer className="mt-4 border-t border-line pt-3 pb-1 text-center text-[11px] text-muted">
