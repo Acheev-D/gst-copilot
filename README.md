@@ -1,4 +1,4 @@
-# GST ITC Reconciliation & Audit Copilot (Milestones 1-2: backend + UI)
+# GST ITC Reconciliation & Audit Copilot (backend + UI)
 
 Four agents (Intake, Policy, Verifier, Decision) reconcile a purchase register against GSTR-2B.
 All numbers come from deterministic code in `backend/tools/`; the LLM only maps odd column names and
