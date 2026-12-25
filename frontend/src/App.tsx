@@ -223,7 +223,7 @@ export default function App() {
 
       {/* ── Slim footer ───────────────────────────────────────────────── */}
       <footer className="mt-4 border-t border-line pt-3 pb-1 text-center text-[11px] text-muted">
-        Prototype on synthetic sample data · Recommends; a human approves · Not tax advice or a GST filing
+        Prototype on synthetic sample data · Recommends; a human approves · Not tax advice or a GST filing<p className="mt-1.5 flex items-center justify-center gap-2"><span>Built by Acheev</span><span aria-hidden="true">·</span><a href="https://github.com/Acheev-D" target="_blank" rel="noopener noreferrer" className="text-muted hover:text-ink transition-colors underline-offset-2 hover:underline">GitHub</a><span aria-hidden="true">·</span><a href="https://x.com/Acheev_D" target="_blank" rel="noopener noreferrer" className="text-muted hover:text-ink transition-colors underline-offset-2 hover:underline">X</a></p>
       </footer>
     </div>
   )
